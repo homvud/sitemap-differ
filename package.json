@@ -1,0 +1,20 @@
+{
+  "name": "sitemap-differ",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Diff two sitemap.xml files and report added and removed URLs.",
+  "author": "Joris Visser",
+  "license": "MIT",
+  "bin": {
+    "smdiff": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/sitemap.test.ts",
+    "check": "node --experimental-strip-types --check src/sitemap.ts && node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check tests/sitemap.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}
