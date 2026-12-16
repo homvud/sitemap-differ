@@ -77,6 +77,15 @@ export function parseSitemap(xml: string): UrlRecord[] {
 }
 
 export async function loadSitemap(input: string): Promise<UrlRecord[]> {
+  if (/^https?:\/\//i.test(input)) {
+    const response = await fetch(input, {
+      headers: { 'user-agent': 'sitemap-differ/0.1' },
+    });
+    if (!response.ok) {
+      throw new Error(`could not fetch ${input}: HTTP ${response.status}`);
+    }
+    return parseSitemap(await response.text());
+  }
   return parseSitemap(await readFile(input, 'utf8'));
 }
 
